@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Management Mastery Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fdc;
+            --secondary: #6c63ff;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .microbe-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-circle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(var(--primary) var(--progress, 0%), #e9ecef 0);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .stat-circle-inner {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .progress-container {
+            padding: 20px;
+            background: white;
+        }
+
+        .progress-bar-container {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .quiz-container {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bot-avatar i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #343a40;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .answers {
+            display: grid;
+            gap: 15px;
+        }
+
+        .answer-option {
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary);
+            background: rgba(74, 111, 220, 0.1);
+        }
+
+        .answer-option.correct {
+            border-color: var(--success);
+            background: rgba(76, 175, 80, 0.1);
+            animation: pulse 0.5s ease;
+        }
+
+        .answer-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(244, 67, 54, 0.1);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .answer-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.incorrect {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+
+        .feedback-emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .feedback-text {
+            font-size: 0.95rem;
+            color: #495057;
+            line-height: 1.5;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .main-menu {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .menu-subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        .menu-options {
+            display: grid;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .menu-option {
+            padding: 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .menu-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-option-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .menu-option-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .menu-option-desc {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .results-container {
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .results-message {
+            font-size: 1.2rem;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-stat {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .result-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .review-container {
+            padding: 30px;
+            display: none;
+        }
+
+        .review-container.show {
+            display: block;
+        }
+
+        .review-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .review-answer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .review-answer.correct {
+            color: var(--success);
+        }
+
+        .review-answer.incorrect {
+            color: var(--danger);
+        }
+
+        .review-answer i {
+            font-size: 1.2rem;
+        }
+
+        .timer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .timer i {
+            font-size: 1.2rem;
+        }
+
+        .streak-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .streak-indicator i {
+            font-size: 1.2rem;
+        }
+
+        .fire-animation {
+            display: inline-block;
+            animation: fire 1s ease-in-out infinite;
+        }
+
+        @keyframes fire {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .stats-container {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="microbe-bg">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#ffffff" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.8,-46.2C87.8,-33.3,90.8,-17.7,88.3,-2.1C85.8,13.5,77.8,26.9,68.9,38.8C60,50.7,50.2,61,38.4,68.3C26.6,75.6,12.8,79.9,-0.4,80.6C-13.6,81.3,-27.2,78.4,-39.9,72.2C-52.6,66,-64.4,56.5,-72.3,44.6C-80.2,32.7,-84.2,18.4,-84.8,3.8C-85.4,-10.8,-82.6,-25.7,-75.6,-38.2C-68.6,-50.7,-57.4,-60.8,-44.7,-68.3C-32,-75.8,-17.6,-80.7,-2.1,-77.3C13.4,-73.9,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+                </svg>
+            </div>
+            <h1>Pneumonia Management Mastery Quiz</h1>
+            <p>Test your knowledge on comprehensive pneumonia care</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-circle">
+                    <div class="stat-circle-inner">
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-circle">
+                    <div class="stat-circle-inner">
+                        <div class="stat-value" id="streak">0</div>
+                    </div>
+                </div>
+                <div class="stat-label">Streak</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-circle">
+                    <div class="stat-circle-inner">
+                        <div class="stat-value" id="accuracy">0%</div>
+                    </div>
+                </div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text">
+                Question <span id="currentQuestion">0</span> of <span id="totalQuestions">30</span>
+            </div>
+        </div>
+
+        <div class="timer">
+            <i class="fas fa-clock"></i>
+            <span id="timer">00:00</span>
+        </div>
+
+        <div class="streak-indicator" id="streakIndicator" style="display: none;">
+            <i class="fas fa-fire fire-animation"></i>
+            <span id="streakText">Streak: 0</span>
+        </div>
+
+        <div class="quiz-container">
+            <!-- Main Menu -->
+            <div class="main-menu" id="mainMenu">
+                <h2 class="menu-title">Pneumonia Management Quiz</h2>
+                <p class="menu-subtitle">Choose your quiz mode and test your knowledge</p>
+                <div class="menu-options">
+                    <div class="menu-option" onclick="startQuiz('all')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="menu-option-title">Full Quiz</div>
+                        <div class="menu-option-desc">30 questions covering all topics</div>
+                    </div>
+                    <div class="menu-option" onclick="startQuiz('pathophysiology')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="menu-option-title">Pathophysiology</div>
+                        <div class="menu-option-desc">Focus on definition and mechanisms</div>
+                    </div>
+                    <div class="menu-option" onclick="startQuiz('risk')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="menu-option-title">Risk Factors</div>
+                        <div class="menu-option-desc">Test knowledge on risks and symptoms</div>
+                    </div>
+                    <div class="menu-option" onclick="startQuiz('management')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="menu-option-title">Management</div>
+                        <div class="menu-option-desc">Assessment, treatment, and complications</div>
+                    </div>
+                    <div class="menu-option" onclick="startQuiz('nursing')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <div class="menu-option-title">Nursing Process</div>
+                        <div class="menu-option-desc">Nursing diagnoses and interventions</div>
+                    </div>
+                    <div class="menu-option" onclick="startQuiz('aspiration')">
+                        <div class="menu-option-icon">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <div class="menu-option-title">Aspiration Pneumonia</div>
+                        <div class="menu-option-desc">Special considerations for aspiration</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container" id="questionContainer">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="question" id="questionText"></div>
+                <div class="answers" id="answersContainer"></div>
+                <div class="feedback" id="feedback">
+                    <div class="feedback-emoji" id="feedbackEmoji"></div>
+                    <div class="feedback-text" id="feedbackText"></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn btn-secondary" id="skipBtn" onclick="skipQuestion()">
+                        <i class="fas fa-forward"></i> Skip
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div class="results-container" id="resultsContainer">
+                <h2 class="results-title">Quiz Complete! 🎉</h2>
+                <div class="results-score" id="resultsScore">0%</div>
+                <p class="results-message" id="resultsMessage">Great job!</p>
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="correctAnswers">0</div>
+                        <div class="result-stat-label">Correct Answers</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="wrongAnswers">0</div>
+                        <div class="result-stat-label">Wrong Answers</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="skippedAnswers">0</div>
+                        <div class="result-stat-label">Skipped</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="timeSpent">00:00</div>
+                        <div class="result-stat-label">Time Spent</div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="reviewAnswers()">
+                        <i class="fas fa-eye"></i> Review Answers
+                    </button>
+                    <button class="btn btn-primary" onclick="retakeQuiz()">
+                        <i class="fas fa-redo"></i> Retake Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Container -->
+            <div class="review-container" id="reviewContainer">
+                <h2 class="results-title">Answer Review</h2>
+                <div id="reviewContent"></div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="backToResults()">
+                        <i class="fas fa-arrow-left"></i> Back to Results
+                    </button>
+                    <button class="btn btn-primary" onclick="retakeQuiz()">
+                        <i class="fas fa-redo"></i> Retake Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizData = {
+            pathophysiology: [
+                {
+                    question: "What is the definition of pneumonia?",
+                    options: [
+                        "Inflammation of the lung parenchyma caused by microorganisms",
+                        "Infection of the upper respiratory tract",
+                        "Chronic obstructive lung disease",
+                        "Fluid accumulation in the pleural space"
+                    ],
+                    correct: 0,
+                    rationale: "Pneumonia is defined as inflammation of the lung parenchyma (functional tissue) caused by various microorganisms including bacteria, fungi, and viruses."
+                },
+                {
+                    question: "Which of the following is NOT a classification of pneumonia?",
+                    options: [
+                        "Community-acquired (CAP)",
+                        "Health care-associated (HCAP)",
+                        "Ventilator-associated (VAP)",
+                        "Environmental-acquired (EAP)"
+                    ],
+                    correct: 3,
+                    rationale: "The four classifications of pneumonia are Community-acquired (CAP), Health care-associated (HCAP), Hospital-acquired (HAP), and Ventilator-associated (VAP)."
+                },
+                {
+                    question: "How does pneumonia typically develop?",
+                    options: [
+                        "Through aspiration of flora from the oropharynx",
+                        "Only through bloodborne organisms",
+                        "Exclusively from viral infections",
+                        "From allergic reactions in the lungs"
+                    ],
+                    correct: 0,
+                    rationale: "Pneumonia typically arises when normal flora from the oropharynx is aspirated into the lower respiratory tract, often in patients whose resistance is altered."
+                },
+                {
+                    question: "What happens in the alveoli during pneumonia?",
+                    options: [
+                        "An inflammatory reaction produces exudate that interferes with gas exchange",
+                        "The alveoli expand and increase oxygen uptake",
+                        "Mucus production decreases to clear infection",
+                        "Blood flow to the alveoli is completely cut off"
+                    ],
+                    correct: 0,
+                    rationale: "Pneumonia causes an inflammatory reaction in the alveoli, producing exudate that interferes with gas exchange, affecting both ventilation and diffusion."
+                },
+                {
+                    question: "What is the main difference between lobar pneumonia and bronchopneumonia?",
+                    options: [
+                        "Lobar affects a substantial portion of a lobe; bronchopneumonia is patchy",
+                        "Lobar is viral; bronchopneumonia is bacterial",
+                        "Lobar affects children; bronchopneumonia affects adults",
+                        "Lobar is acute; bronchopneumonia is chronic"
+                    ],
+                    correct: 0,
+                    rationale: "Lobar pneumonia affects a substantial portion or entire lobe of the lung, while bronchopneumonia is more common and distributed in a patchy fashion."
+                },
+                {
+                    question: "Which type of pneumonia is more common?",
+                    options: [
+                        "Bronchopneumonia",
+                        "Lobar pneumonia",
+                        "Ventilator-associated pneumonia",
+                        "Health care-associated pneumonia"
+                    ],
+                    correct: 0,
+                    rationale: "Bronchopneumonia is more common than lobar pneumonia. It is distributed in a patchy fashion, originating in the bronchi and extending to surrounding lung tissue."
+                },
+                {
+                    question: "What is the primary function of the upper airway in preventing pneumonia?",
+                    options: [
+                        "Filtering infectious particles",
+                        "Producing antibodies",
+                        "Regulating temperature",
+                        "Storing oxygen reserves"
+                    ],
+                    correct: 0,
+                    rationale: "Normally, the upper airway filters infectious particles, which is a primary defense mechanism against pneumonia."
+                },
+                {
+                    question: "What is the pathophysiological effect of exudate in pneumonia?",
+                    options: [
+                        "Interferes with gas exchange (ventilation and diffusion)",
+                        "Enhances oxygen absorption",
+                        "Reduces inflammation",
+                        "Strengthens lung tissue"
+                    ],
+                    correct: 0,
+                    rationale: "The exudate produced during pneumonia interferes with gas exchange, affecting both ventilation and diffusion processes in the lungs."
+                }
+            ],
+            risk: [
+                {
+                    question: "Which of the following is NOT a risk factor for pneumonia?",
+                    options: [
+                        "Regular exercise",
+                        "Heart failure",
+                        "Diabetes",
+                        "COPD"
+                    ],
+                    correct: 0,
+                    rationale: "Regular exercise is not a risk factor for pneumonia. Key risk factors include underlying diseases like heart failure, diabetes, COPD, and AIDS."
+                },
+                {
+                    question: "What is a classic symptom of streptococcal pneumonia?",
+                    options: [
+                        "Sudden onset of chills and rapidly rising fever",
+                        "Gradual onset over several weeks",
+                        "Mild cough without fever",
+                        "Only gastrointestinal symptoms"
+                    ],
+                    correct: 0,
+                    rationale: "Streptococcal pneumonia often has a sudden onset of chills, a rapidly rising fever (38.5°–40.5°C), and pleuritic chest pain."
+                },
+                {
+                    question: "What respiratory rate is considered marked tachypnea in pneumonia patients?",
+                    options: [
+                        "25-45 breaths/min",
+                        "10-15 breaths/min",
+                        "50-60 breaths/min",
+                        "5-10 breaths/min"
+                    ],
+                    correct: 0,
+                    rationale: "Marked tachypnea in pneumonia patients is defined as 25-45 breaths/min, which is significantly elevated from the normal rate."
+                },
+                {
+                    question: "What is orthopnea in the context of pneumonia?",
+                    options: [
+                        "Difficulty breathing while lying flat",
+                        "Rapid breathing while standing",
+                        "Coughing up blood",
+                        "Chest pain when breathing deeply"
+                    ],
+                    correct: 0,
+                    rationale: "Orthopnea is difficulty breathing while lying flat, which is a common manifestation in patients with pneumonia."
+                },
+                {
+                    question: "What type of sputum might be seen in streptococcal pneumonia?",
+                    options: [
+                        "Rusty, blood-tinged sputum",
+                        "Clear, watery sputum",
+                        "Green, foul-smelling sputum",
+                        "White, frothy sputum"
+                    ],
+                    correct: 0,
+                    rationale: "Patients with streptococcal pneumonia may produce rusty, blood-tinged sputum, which is a characteristic finding."
+                },
+                {
+                    question: "Which underlying condition increases pneumonia risk?",
+                    options: [
+                        "All of the above",
+                        "Heart failure",
+                        "Diabetes",
+                        "AIDS"
+                    ],
+                    correct: 0,
+                    rationale: "All of these conditions (heart failure, diabetes, AIDS) increase the risk of developing pneumonia by compromising the body's immune response or respiratory function."
+                },
+                {
+                    question: "How does smoking affect pneumonia risk?",
+                    options: [
+                        "Increases risk by damaging respiratory defenses",
+                        "Decreases risk by strengthening lungs",
+                        "Has no effect on pneumonia risk",
+                        "Only affects viral pneumonia risk"
+                    ],
+                    correct: 0,
+                    rationale: "Smoking is a significant risk factor for pneumonia as it damages the respiratory tract's natural defense mechanisms."
+                },
+                {
+                    question: "What is pleuritic chest pain?",
+                    options: [
+                        "Chest pain aggravated by deep breathing and coughing",
+                        "Constant dull ache in the chest",
+                        "Pain that improves with deep breathing",
+                        "Pain only when lying down"
+                    ],
+                    correct: 0,
+                    rationale: "Pleuritic chest pain is chest pain that is aggravated by deep breathing and coughing, which is a common symptom in pneumonia patients."
+                }
+            ],
+            management: [
+                {
+                    question: "What is the primary method for diagnosing pneumonia?",
+                    options: [
+                        "Physical examination, chest x-ray, blood cultures, and sputum examination",
+                        "Only blood tests",
+                        "MRI of the chest",
+                        "Patient history alone"
+                    ],
+                    correct: 0,
+                    rationale: "Diagnosis of pneumonia relies on a combination of physical examination, chest x-ray, blood cultures, and sputum examination."
+                },
+                {
+                    question: "What is the primary medical management for pneumonia?",
+                    options: [
+                        "Administration of appropriate antibiotics",
+                        "Surgical intervention",
+                        "Physical therapy only",
+                        "No treatment required"
+                    ],
+                    correct: 0,
+                    rationale: "The primary medical management for pneumonia is the administration of appropriate antibiotics, typically starting with IV and moving to oral when possible."
+                },
+                {
+                    question: "Which of the following is NOT a severe complication of pneumonia?",
+                    options: [
+                        "Improved lung function",
+                        "Septic shock",
+                        "Respiratory failure",
+                        "Pleural effusion"
+                    ],
+                    correct: 0,
+                    rationale: "Severe complications of pneumonia include septic shock, respiratory failure, pleural effusion, empyema, and delirium. Improved lung function is not a complication."
+                },
+                {
+                    question: "What is the difference between pleural effusion and empyema?",
+                    options: [
+                        "Empyema is purulent fluid; pleural effusion is fluid accumulation",
+                        "Pleural effusion is always bacterial; empyema is viral",
+                        "Empyema occurs only in children; pleural effusion in adults",
+                        "There is no difference between the two conditions"
+                    ],
+                    correct: 0,
+                    rationale: "A pleural effusion is an accumulation of pleural fluid in the pleural space, while an empyema is when this fluid becomes thick and purulent."
+                },
+                {
+                    question: "What is a key prevention strategy for pneumonia?",
+                    options: [
+                        "Pneumococcal vaccination",
+                        "Avoiding all physical activity",
+                        "Taking antibiotics daily",
+                        "Living at high altitudes"
+                    ],
+                    correct: 0,
+                    rationale: "Prevention is key in pneumonia management, primarily through pneumococcal vaccination which helps protect against the most common bacterial cause."
+                },
+                {
+                    question: "What physical finding indicates lung consolidation?",
+                    options: [
+                        "Increased tactile fremitus and bronchial breath sounds",
+                        "Decreased breath sounds throughout",
+                        "Normal chest percussion",
+                        "Absence of any abnormal sounds"
+                    ],
+                    correct: 0,
+                    rationale: "Physical findings indicating consolidation include increased tactile fremitus, percussion dullness, bronchial breath sounds, egophony, and whispered pectoriloquy."
+                },
+                {
+                    question: "How should antibiotic treatment typically be administered for pneumonia?",
+                    options: [
+                        "Starting with IV and moving to oral when possible",
+                        "Only oral antibiotics from the start",
+                        "Only IV antibiotics for the entire course",
+                        "Inhaled antibiotics only"
+                    ],
+                    correct: 0,
+                    rationale: "Antibiotic treatment for pneumonia typically starts with IV administration and transitions to oral when the patient's condition improves."
+                },
+                {
+                    question: "What is delirium in relation to pneumonia?",
+                    options: [
+                        "A potential complication, especially in older adults",
+                        "A cause of pneumonia",
+                        "A type of pneumonia",
+                        "A normal symptom of pneumonia"
+                    ],
+                    correct: 0,
+                    rationale: "Delirium is a serious complication of pneumonia, particularly affecting older adults, and may be related to hypoxemia, fever, dehydration, or sepsis."
+                }
+            ],
+            nursing: [
+                {
+                    question: "Which is a common nursing diagnosis for pneumonia patients?",
+                    options: [
+                        "All of the above",
+                        "Impaired airway clearance",
+                        "Fatigue/activity intolerance",
+                        "Risk for hypovolemia"
+                    ],
+                    correct: 0,
+                    rationale: "Common nursing diagnoses for pneumonia patients include impaired airway clearance, fatigue/activity intolerance, risk for hypovolemia, and impaired nutrition."
+                },
+                {
+                    question: "Why is promoting fluid intake important for pneumonia patients?",
+                    options: [
+                        "To manage insensible fluid loss from tachypnea and fever",
+                        "To reduce coughing",
+                        "To decrease oxygen requirements",
+                        "To prevent medication side effects"
+                    ],
+                    correct: 0,
+                    rationale: "Patients with pneumonia often have increased respiratory rate and fever, leading to increased insensible fluid loss during exhalation, which can cause dehydration."
+                },
+                {
+                    question: "What is the recommended minimum daily fluid intake for pneumonia patients?",
+                    options: [
+                        "At least 2 L/day",
+                        "500 mL/day",
+                        "4 L/day",
+                        "Only when thirsty"
+                    ],
+                    correct: 0,
+                    rationale: "An increased fluid intake of at least 2 L/day (if not contraindicated) is encouraged for pneumonia patients to manage insensible fluid loss."
+                },
+                {
+                    question: "How should nutrition be managed for pneumonia patients?",
+                    options: [
+                        "Small, frequent meals",
+                        "One large meal per day",
+                        "No food until fever resolves",
+                        "Only liquid diet"
+                    ],
+                    correct: 0,
+                    rationale: "Patients often have decreased appetite due to shortness of breath and fatigue, so small, frequent meals are recommended to maintain nutrition."
+                },
+                {
+                    question: "What position helps promote rest for pneumonia patients?",
+                    options: [
+                        "Semi-Fowler position",
+                        "Supine position",
+                        "Trendelenburg position",
+                        "Left lateral position"
+                    ],
+                    correct: 0,
+                    rationale: "The semi-Fowler position (head of bed elevated 30-45 degrees) helps promote rest and facilitates breathing for pneumonia patients."
+                },
+                {
+                    question: "What should be included in discharge education for pneumonia patients?",
+                    options: [
+                        "All of the above",
+                        "Medication adherence",
+                        "Recognizing signs of complications",
+                        "Smoking cessation"
+                    ],
+                    correct: 0,
+                    rationale: "Discharge education should include medication adherence, recognizing signs of complications, smoking cessation, and receiving influenza and pneumococcal vaccines."
+                },
+                {
+                    question: "How should nurses monitor for delirium in older adults with pneumonia?",
+                    options: [
+                        "Assess for subtle changes in cognitive status",
+                        "Only check for confusion at night",
+                        "Wait for family to report changes",
+                        "Focus only on vital signs"
+                    ],
+                    correct: 0,
+                    rationale: "Nurses should assess for subtle changes in cognitive status in older adults with pneumonia, as delirium may be related to hypoxemia, fever, dehydration, or sepsis."
+                },
+                {
+                    question: "What is the Confusion Assessment Method (CAM)?",
+                    options: [
+                        "A screening tool for delirium",
+                        "A treatment for pneumonia",
+                        "A type of breathing exercise",
+                        "A medication for pneumonia"
+                    ],
+                    correct: 0,
+                    rationale: "The Confusion Assessment Method (CAM) is a common screening tool used to assess for delirium in patients, particularly older adults with pneumonia."
+                }
+            ],
+            aspiration: [
+                {
+                    question: "What is aspiration pneumonia?",
+                    options: [
+                        "Pulmonary consequences from entry of foreign substances into lower airway",
+                        "Pneumonia caused only by viruses",
+                        "A type of asthma",
+                        "Normal lung response to pollution"
+                    ],
+                    correct: 0,
+                    rationale: "Aspiration pneumonia refers to the pulmonary consequences that result from the entry of endogenous (like stomach contents) or exogenous substances into the lower airway."
+                },
+                {
+                    question: "What is a major risk factor for aspiration pneumonia?",
+                    options: [
+                        "Decreased level of consciousness",
+                        "Standing upright",
+                        "Young age",
+                        "Excellent swallowing function"
+                    ],
+                    correct: 0,
+                    rationale: "Major risk factors for aspiration pneumonia include decreased level of consciousness (from sedation, trauma, etc.), flat body positioning, stroke, and swallowing disorders."
+                },
+                {
+                    question: "What is the primary goal in managing aspiration pneumonia?",
+                    options: [
+                        "Prevention",
+                        "Aggressive antibiotic therapy",
+                        "Surgical intervention",
+                        "Long-term ventilation"
+                    ],
+                    correct: 0,
+                    rationale: "Prevention is the primary goal in managing aspiration pneumonia, as it is often easier to prevent than to treat."
+                },
+                {
+                    question: "What head-of-bed elevation helps prevent aspiration?",
+                    options: [
+                        "30 to 45 degrees",
+                        "10 to 15 degrees",
+                        "90 degrees (fully upright)",
+                        "Completely flat"
+                    ],
+                    correct: 0,
+                    rationale: "Maintaining head-of-bed elevation at 30 to 45 degrees is a key clinical practice to prevent aspiration in at-risk patients."
+                },
+                {
+                    question: "How often should gastric residuals be checked in tube-fed patients at risk for aspiration?",
+                    options: [
+                        "Every 4 hours",
+                        "Once daily",
+                        "Only when symptoms occur",
+                        "Every 30 minutes"
+                    ],
+                    correct: 0,
+                    rationale: "For tube-fed patients at risk for aspiration, it's recommended to assess tube placement and check gastric residuals (e.g., <150 mL) every 4 hours."
+                },
+                {
+                    question: "What ET cuff pressure helps prevent aspiration?",
+                    options: [
+                        ">20 cm H2O",
+                        "<10 cm H2O",
+                        "Exactly 15 cm H2O",
+                        "No specific pressure needed"
+                    ],
+                    correct: 0,
+                    rationale: "Maintaining endotracheal (ET) cuff pressure >20 cm H2O helps prevent secretions from leaking around the cuff and causing aspiration."
+                },
+                {
+                    question: "What is 'silent aspiration'?",
+                    options: [
+                        "Aspiration that occurs unobserved, often with non-functioning NG tubes",
+                        "Aspiration that makes no sound",
+                        "Aspiration that only happens during sleep",
+                        "Aspiration that doesn't cause symptoms"
+                    ],
+                    correct: 0,
+                    rationale: "Silent aspiration often occurs unobserved and may happen when a non-functioning nasogastric tube allows gastric contents to accumulate in the stomach."
+                },
+                {
+                    question: "What technique helps patients with swallowing dysfunction after prolonged intubation?",
+                    options: [
+                        "Chin tuck during swallowing",
+                        "Drinking through straws",
+                        "Lying flat while eating",
+                        "Rapid swallowing"
+                    ],
+                    correct: 0,
+                    rationale: "For patients with swallowing dysfunction after prolonged intubation, techniques like the 'chin tuck' during swallowing can help prevent aspiration."
+                }
+            ]
+        };
+
+        // Quiz State
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let answers = [];
+        let skippedQuestions = [];
+        let startTime = null;
+        let timerInterval = null;
+        let quizMode = 'all';
+
+        // DOM Elements
+        const mainMenu = document.getElementById('mainMenu');
+        const questionContainer = document.getElementById('questionContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const reviewContainer = document.getElementById('reviewContainer');
+        const questionText = document.getElementById('questionText');
+        const answersContainer = document.getElementById('answersContainer');
+        const feedback = document.getElementById('feedback');
+        const feedbackEmoji = document.getElementById('feedbackEmoji');
+        const feedbackText = document.getElementById('feedbackText');
+        const progressBar = document.getElementById('progressBar');
+        const currentQuestionSpan = document.getElementById('currentQuestion');
+        const totalQuestionsSpan = document.getElementById('totalQuestions');
+        const scoreElement = document.getElementById('score');
+        const streakElement = document.getElementById('streak');
+        const accuracyElement = document.getElementById('accuracy');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const timerElement = document.getElementById('timer');
+        const streakIndicator = document.getElementById('streakIndicator');
+        const streakText = document.getElementById('streakText');
+
+        // Initialize Quiz
+        function startQuiz(mode) {
+            quizMode = mode;
+            currentQuiz = [];
+            answers = [];
+            skippedQuestions = [];
+            currentQuestionIndex = 0;
+            score = 0;
+            streak = 0;
+            startTime = Date.now();
+            
+            // Prepare questions based on mode
+            if (mode === 'all') {
+                // Combine all categories and select 30 questions
+                const allQuestions = [
+                    ...quizData.pathophysiology,
+                    ...quizData.risk,
+                    ...quizData.management,
+                    ...quizData.nursing,
+                    ...quizData.aspiration
+                ];
+                
+                // Shuffle and select 30 questions
+                currentQuiz = shuffleArray(allQuestions).slice(0, 30);
+            } else {
+                // Use questions from specific category and repeat if needed to reach 30
+                const categoryQuestions = quizData[mode];
+                while (currentQuiz.length < 30) {
+                    currentQuiz = [...currentQuiz, ...shuffleArray(categoryQuestions)];
+                }
+                currentQuiz = currentQuiz.slice(0, 30);
+            }
+            
+            // Shuffle answers for each question
+            currentQuiz = currentQuiz.map(q => {
+                const shuffledOptions = shuffleArray([...q.options]);
+                const newCorrectIndex = shuffledOptions.indexOf(q.options[q.correct]);
+                return {
+                    ...q,
+                    options: shuffledOptions,
+                    correct: newCorrectIndex
+                };
+            });
+            
+            // Update UI
+            mainMenu.style.display = 'none';
+            questionContainer.style.display = 'block';
+            questionContainer.classList.add('active');
+            totalQuestionsSpan.textContent = currentQuiz.length;
+            
+            // Start timer
+            startTimer();
+            
+            // Display first question
+            displayQuestion();
+            
+            // Change background color
+            changeBackgroundColor();
+        }
+
+        // Shuffle array
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Display current question
+        function displayQuestion() {
+            const question = currentQuiz[currentQuestionIndex];
+            questionText.textContent = question.question;
+            
+            // Clear previous answers
+            answersContainer.innerHTML = '';
+            feedback.classList.remove('show');
+            
+            // Create answer options
+            question.options.forEach((option, index) => {
+                const answerOption = document.createElement('div');
+                answerOption.className = 'answer-option';
+                answerOption.innerHTML = `
+                    <div class="answer-text">
+                        <div class="answer-letter">${String.fromCharCode(65 + index)}</div>
+                        <div>${option}</div>
+                    </div>
+                `;
+                answerOption.onclick = () => selectAnswer(index);
+                answersContainer.appendChild(answerOption);
+            });
+            
+            // Update progress
+            updateProgress();
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = true;
+            
+            // Check if question was previously answered
+            if (answers[currentQuestionIndex] !== undefined) {
+                const answerIndex = answers[currentQuestionIndex];
+                selectAnswer(answerIndex, false);
+            }
+        }
+
+        // Select answer
+        function selectAnswer(index, recordAnswer = true) {
+            const question = currentQuiz[currentQuestionIndex];
+            const answerOptions = document.querySelectorAll('.answer-option');
+            
+            // Remove previous selections
+            answerOptions.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Mark selected answer
+            answerOptions[index].classList.add('selected');
+            
+            // Record answer if needed
+            if (recordAnswer) {
+                answers[currentQuestionIndex] = index;
+            }
+            
+            // Show feedback
+            showFeedback(index, question.correct);
+            
+            // Enable next button
+            nextBtn.disabled = false;
+            
+            // Update score and streak
+            if (recordAnswer) {
+                if (index === question.correct) {
+                    score++;
+                    streak++;
+                    updateStats();
+                    showStreakIndicator();
+                    playSound('correct');
+                } else {
+                    streak = 0;
+                    updateStats();
+                    hideStreakIndicator();
+                    playSound('incorrect');
+                }
+            }
+        }
+
+        // Show feedback
+        function showFeedback(selectedIndex, correctIndex) {
+            const question = currentQuiz[currentQuestionIndex];
+            const isCorrect = selectedIndex === correctIndex;
+            
+            feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+            
+            if (isCorrect) {
+                feedbackEmoji.textContent = '👍';
+                feedbackText.textContent = 'Correct! ' + question.rationale;
+                createConfetti();
+            } else {
+                feedbackEmoji.textContent = '😤';
+                feedbackText.textContent = 'Incorrect. ' + question.rationale;
+            }
+            
+            // Highlight correct and incorrect answers
+            const answerOptions = document.querySelectorAll('.answer-option');
+            answerOptions[correctIndex].classList.add('correct');
+            if (selectedIndex !== correctIndex) {
+                answerOptions[selectedIndex].classList.add('incorrect');
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / currentQuiz.length) * 100;
+            progressBar.style.width = progress + '%';
+            currentQuestionSpan.textContent = currentQuestionIndex + 1;
+            
+            // Update stat circles
+            document.querySelector('.stat-circle:nth-child(1) .stat-circle-inner').style.setProperty('--progress', progress + '%');
+        }
+
+        // Update stats
+        function updateStats() {
+            scoreElement.textContent = score;
+            streakElement.textContent = streak;
+            
+            const answeredQuestions = answers.filter(a => a !== undefined).length;
+            const accuracy = answeredQuestions > 0 ? Math.round((score / answeredQuestions) * 100) : 0;
+            accuracyElement.textContent = accuracy + '%';
+        }
+
+        // Show streak indicator
+        function showStreakIndicator() {
+            if (streak >= 3) {
+                streakIndicator.style.display = 'flex';
+                streakText.textContent = 'Streak: ' + streak;
+            }
+        }
+
+        // Hide streak indicator
+        function hideStreakIndicator() {
+            streakIndicator.style.display = 'none';
+        }
+
+        // Navigate to next question
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuiz.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                endQuiz();
+            }
+        }
+
+        // Navigate to previous question
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        // Skip question
+        function skipQuestion() {
+            if (answers[currentQuestionIndex] === undefined) {
+                skippedQuestions.push(currentQuestionIndex);
+            }
+            nextQuestion();
+        }
+
+        // Start timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                timerElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Stop timer
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // End quiz
+        function endQuiz() {
+            stopTimer();
+            questionContainer.classList.remove('active');
+            questionContainer.style.display = 'none';
+            resultsContainer.classList.add('show');
+            
+            // Calculate results
+            const totalQuestions = currentQuiz.length;
+            const correctAnswers = score;
+            const wrongAnswers = answers.filter(a => a !== undefined).length - score;
+            const skippedAnswers = totalQuestions - answers.filter(a => a !== undefined).length;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Display results
+            document.getElementById('resultsScore').textContent = percentage + '%';
+            document.getElementById('correctAnswers').textContent = correctAnswers;
+            document.getElementById('wrongAnswers').textContent = wrongAnswers;
+            document.getElementById('skippedAnswers').textContent = skippedAnswers;
+            document.getElementById('timeSpent').textContent = timerElement.textContent;
+            
+            // Set message based on performance
+            let message = '';
+            if (percentage >= 90) {
+                message = 'Outstanding! You\'re a pneumonia management expert! 🏆';
+                createCelebration();
+            } else if (percentage >= 70) {
+                message = 'Great job! You have solid knowledge of pneumonia management! 🌟';
+            } else if (percentage >= 50) {
+                message = 'Good effort! Consider reviewing some concepts to improve. 📚';
+            } else {
+                message = 'Keep learning! Pneumonia management is complex, but you\'ll get there! 💪';
+            }
+            document.getElementById('resultsMessage').textContent = message;
+        }
+
+        // Review answers
+        function reviewAnswers() {
+            resultsContainer.classList.remove('show');
+            reviewContainer.classList.add('show');
+            
+            const reviewContent = document.getElementById('reviewContent');
+            reviewContent.innerHTML = '';
+            
+            currentQuiz.forEach((question, index) => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                const userAnswer = answers[index];
+                const isCorrect = userAnswer === question.correct;
+                const answerStatus = userAnswer === undefined ? 'skipped' : (isCorrect ? 'correct' : 'incorrect');
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">Question ${index + 1}: ${question.question}</div>
+                    <div class="review-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                        <i class="fas fa-${isCorrect ? 'check-circle' : 'times-circle'}"></i>
+                        Your answer: ${userAnswer !== undefined ? question.options[userAnswer] : 'Skipped'}
+                    </div>
+                    ${!isCorrect ? `
+                        <div class="review-answer correct">
+                            <i class="fas fa-check-circle"></i>
+                            Correct answer: ${question.options[question.correct]}
+                        </div>
+                    ` : ''}
+                    <div class="feedback-text">${question.rationale}</div>
+                `;
+                
+                reviewContent.appendChild(reviewItem);
+            });
+        }
+
+        // Back to results
+        function backToResults() {
+            reviewContainer.classList.remove('show');
+            resultsContainer.classList.add('show');
+        }
+
+        // Retake quiz
+        function retakeQuiz() {
+            resultsContainer.classList.remove('show');
+            reviewContainer.classList.remove('show');
+            mainMenu.style.display = 'block';
+            changeBackgroundColor();
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = ['#4a6fdc', '#6c63ff', '#4caf50', '#ff9800', '#f44336'][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Create celebration effect
+        function createCelebration() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 200);
+            }
+        }
+
+        // Change background color
+        function changeBackgroundColor() {
+            const gradients = [
+                'linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%)',
+                'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+                'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                'linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)',
+                'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)'
+            ];
+            document.body.style.background = gradients[Math.floor(Math.random() * gradients.length)];
+        }
+
+        // Play sound effect (simulated)
+        function playSound(type) {
+            // In a real implementation, you would play actual sound files
+            console.log('Playing sound:', type);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            changeBackgroundColor();
+        });
+    </script>
+</body>
+</html>
